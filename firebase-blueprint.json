@@ -1,0 +1,35 @@
+{
+  "projectInfo": {
+    "description": "Portfolio database for storing projects and admin authentication"
+  },
+  "auth": {
+    "providers": [
+      "google.com"
+    ],
+    "roles": {
+      "admin": "Has full access to manage projects"
+    }
+  },
+  "firestore": {
+    "collections": {
+      "projects": {
+        "description": "Portfolio projects",
+        "rules": {
+          "read": "true",
+          "write": "request.auth != null"
+        },
+        "schema": {
+          "title": "string",
+          "description": "string",
+          "category": "string",
+          "image": "string",
+          "liveUrl": "string",
+          "githubUrl": "string",
+          "technologies": ["string"],
+          "year": "string",
+          "createdAt": "timestamp"
+        }
+      }
+    }
+  }
+}
